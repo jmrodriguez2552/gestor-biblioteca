@@ -1,0 +1,14 @@
+# Entornos virtuales
+venv/
+.venv/
+.venv_library/
+env/
+# Variables de entorno (Archivo de configuración)
+.env
+
+# Bytecode / Caché
+__pycache__/
+*.py[cod]
+
+# Entorno de VS Code
+.vscode/

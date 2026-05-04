@@ -1,0 +1,34 @@
+CREATE TABLE IF NOT EXISTS user (
+    id INTEGER  PRIMARY KEY AUTOINCREMENT,
+    nif TEXT UNIQUE NOT NULL,
+    name TEXT NOT NULL,
+    date_birth TEXT NOT NULL,
+    address TEXT NOT NULL,
+    email TEXT UNIQUE NOT NULL,
+    phone TEXT,
+    rol TEXT NOT NULL,
+    date_penalty TEXT DEFAULT NULL
+);
+
+CREATE TABLE article ( 
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    type TEXT NOT NULL, 
+    title TEXT NOT NULL,
+    author TEXT NOT NULL,
+    genre TEXT NOT NULL,
+    location TEXT NOT NULL,
+    loanable INTEGER NOT NULL DEFAULT 1, 
+    days_loan INTEGER DEFAULT NULL
+);
+
+CREATE TABLE IF NOT EXISTS loan (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER NOT NULL,
+    article_id INTEGER NOT NULL,
+    loan_date TEXT NOT NULL,
+    limit_return TEXT NOT NULL,
+    date_return TEXT DEFAULT NULL,
+    penalty REAL DEFAULT 0,
+    FOREIGN KEY (user_id) REFERENCES user(id) ON DELETE CASCADE,
+    FOREIGN KEY (article_id) REFERENCES article(id) ON DELETE CASCADE
+);
